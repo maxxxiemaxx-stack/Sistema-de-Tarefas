@@ -1,0 +1,44 @@
+<app-header></app-header>
+
+<div class="container mt-3" *ngIf="tarefa">
+
+  <div class="bg-success text-white text-center py-2 mb-4 rounded">
+    <h4 class="m-0">Atualiza Tarefa</h4>
+  </div>
+
+  <div class="p-4 bg-white shadow-sm rounded mx-auto form-box">
+
+    <form (ngSubmit)="atualizar()">
+
+      <label class="form-label">Nome</label>
+      <input class="form-control mb-3" [(ngModel)]="tarefa.nome" name="nome">
+
+      <label class="form-label">Prioridade</label>
+      <select class="form-select mb-3" [(ngModel)]="tarefa.prioridade" name="prioridade">
+        <option>Baixo</option>
+        <option>Médio</option>
+        <option>Alto</option>
+      </select>
+
+      <label class="form-label">Data limite</label>
+      <input type="date" class="form-control mb-3" [(ngModel)]="tarefa.data" name="data">
+
+      <label class="form-label">Categoria</label>
+      <input class="form-control mb-2" [value]="tarefa.categoria" disabled>
+
+      <div class="mt-2 mb-3">
+        <button
+          *ngFor="let c of categorias"
+          type="button"
+          class="btn btn-outline-primary btn-sm me-2 mb-2"
+          (click)="setCategoria(c)">
+          {{ c }}
+        </button>
+      </div>
+
+      <button type="submit" class="btn btn-warning px-4">Atualizar</button>
+
+    </form>
+
+  </div>
+</div>
